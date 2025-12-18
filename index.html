@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOアプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>TODOアプリ</h1>
+
+        <!-- TODO追加フォーム -->
+        <div class="add-todo-form">
+            <input type="text" id="todoInput" placeholder="新しいTODOを入力...">
+            <div class="form-details">
+                <div class="form-group">
+                    <label for="prioritySelect">優先度:</label>
+                    <select id="prioritySelect">
+                        <option value="low">低</option>
+                        <option value="medium" selected>中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deadlineInput">期限:</label>
+                    <input type="date" id="deadlineInput">
+                </div>
+            </div>
+            <button id="addBtn" class="btn btn-add">追加</button>
+        </div>
+
+        <!-- フィルター -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="active">未完了</button>
+            <button class="filter-btn" data-filter="completed">完了</button>
+        </div>
+
+        <!-- TODOリスト -->
+        <ul id="todoList" class="todo-list"></ul>
+    </div>
+
+    <!-- 編集モーダル -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h2>TODOを編集</h2>
+            <input type="text" id="editInput" placeholder="TODO内容">
+            <div class="form-group">
+                <label for="editPrioritySelect">優先度:</label>
+                <select id="editPrioritySelect">
+                    <option value="low">低</option>
+                    <option value="medium">中</option>
+                    <option value="high">高</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editDeadlineInput">期限:</label>
+                <input type="date" id="editDeadlineInput">
+            </div>
+            <div class="modal-buttons">
+                <button id="saveEditBtn" class="btn btn-save">保存</button>
+                <button id="cancelEditBtn" class="btn btn-cancel">キャンセル</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
